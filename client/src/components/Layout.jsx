@@ -14,7 +14,7 @@ const Layout = ({ children }) => {
     <div className="app-shell">
       <header className="app-header">
         <Link to="/" className="logo">
-          SplitMint
+          Splitmint.ai
         </Link>
         {user ? (
           <div className="header-actions">

@@ -5,6 +5,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import GroupDetail from "./pages/GroupDetail.jsx";
+import PublicGroupView from "./pages/PublicGroupView.jsx";
 
 const ProtectedRoute = ({ children }) => {
   const user = authStore.getUser();
@@ -20,6 +21,7 @@ const App = () => {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/share/:shareToken" element={<PublicGroupView />} />
         <Route
           path="/"
           element={

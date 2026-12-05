@@ -1,8 +1,13 @@
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth.js";
 import {
+  validateExpensePayload,
+  validateSettlementPayload,
+} from "../middleware/validate.js";
+import {
   listExpenses,
   createExpense,
+  recordSettlement,
   updateExpense,
   deleteExpense,
   getBalances,
@@ -13,9 +18,10 @@ const router = Router();
 router.use(requireAuth);
 
 router.get("/", listExpenses);
-router.post("/", createExpense);
+router.post("/", validateExpensePayload, createExpense);
+router.post("/settle", validateSettlementPayload, recordSettlement);
 router.get("/balances", getBalances);
-router.put("/:expenseId", updateExpense);
+router.put("/:expenseId", validateExpensePayload, updateExpense);
 router.delete("/:expenseId", deleteExpense);
 
 export default router;

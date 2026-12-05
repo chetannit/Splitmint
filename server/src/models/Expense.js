@@ -13,6 +13,16 @@ const splitSchema = new mongoose.Schema(
   { _id: false },
 );
 
+export const EXPENSE_CATEGORIES = [
+  "Food & Drink",
+  "Travel",
+  "Rent & Utilities",
+  "Shopping",
+  "Entertainment",
+  "Settlement",
+  "Other",
+];
+
 const expenseSchema = new mongoose.Schema(
   {
     group: {
@@ -34,6 +44,15 @@ const expenseSchema = new mongoose.Schema(
       required: true,
     },
     splits: [splitSchema],
+    category: {
+      type: String,
+      enum: EXPENSE_CATEGORIES,
+      default: "Other",
+    },
+    isSettlement: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true },
 );

@@ -33,6 +33,10 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+  demo: () =>
+    request("/api/auth/demo", {
+      method: "POST",
+    }),
 };
 
 export const groupApi = {
@@ -60,6 +64,7 @@ export const groupApi = {
     request(`/api/groups/${groupId}/participants/${participantId}`, {
       method: "DELETE",
     }),
+  getPublic: (shareToken) => request(`/api/groups/share/${shareToken}`),
 };
 
 export const expenseApi = {
@@ -69,6 +74,11 @@ export const expenseApi = {
   },
   create: (payload) =>
     request("/api/expenses", { method: "POST", body: JSON.stringify(payload) }),
+  settle: (payload) =>
+    request("/api/expenses/settle", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   update: (id, payload) =>
     request(`/api/expenses/${id}`, {
       method: "PUT",
@@ -76,6 +86,14 @@ export const expenseApi = {
     }),
   remove: (id) => request(`/api/expenses/${id}`, { method: "DELETE" }),
   balances: (groupId) => request(`/api/expenses/balances?groupId=${groupId}`),
+};
+
+export const aiApi = {
+  scanReceipt: (payload) =>
+    request("/api/ai/scan-receipt", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };
 
 export const authStore = {

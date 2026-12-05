@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import crypto from "crypto";
 
 const groupSchema = new mongoose.Schema(
   {
@@ -11,6 +12,12 @@ const groupSchema = new mongoose.Schema(
     participants: [
       { type: mongoose.Schema.Types.ObjectId, ref: "Participant" },
     ],
+    shareToken: {
+      type: String,
+      unique: true,
+      sparse: true,
+      default: () => crypto.randomBytes(16).toString("hex"),
+    },
   },
   { timestamps: true },
 );
